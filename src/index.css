@@ -1,0 +1,328 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #050914;
+    color: #E2E8F0;
+    letter-spacing: 0.005em;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle peripheral technical blueprint lines (never uniform full-screen grid) */
+.cyber-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(22, 139, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(147, 51, 255, 0.045) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(circle at 82% 18%, black 0%, transparent 58%);
+  -webkit-mask-image: radial-gradient(circle at 82% 18%, black 0%, transparent 58%);
+}
+
+/* Subtle diagonal blueprint drafting pattern */
+.cyber-diagonal-blueprint {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(22, 139, 255, 0.04) 0px,
+    rgba(22, 139, 255, 0.04) 1px,
+    transparent 1px,
+    transparent 22px
+  );
+}
+
+/* Layered navy-purple glass surfaces with thin luminous borders */
+.glass-panel {
+  position: relative;
+  background: linear-gradient(
+    145deg,
+    rgba(13, 22, 46, 0.85) 0%,
+    rgba(17, 16, 42, 0.83) 55%,
+    rgba(7, 11, 24, 0.91) 100%
+  );
+  backdrop-filter: blur(14px);
+  box-shadow:
+    0 16px 38px -16px rgba(2, 6, 23, 0.88),
+    0 0 24px -14px rgba(22, 139, 255, 0.24),
+    inset 0 1px 0 0 rgba(0, 217, 255, 0.16);
+  transition: border-color 220ms ease, box-shadow 220ms ease, transform 220ms ease;
+}
+
+.glass-panel:hover {
+  box-shadow:
+    0 18px 42px -16px rgba(2, 6, 23, 0.92),
+    0 0 28px -12px rgba(22, 139, 255, 0.34),
+    inset 0 1px 0 0 rgba(0, 217, 255, 0.28);
+}
+
+.glass-panel-highlight {
+  position: relative;
+  background: linear-gradient(
+    140deg,
+    rgba(18, 30, 64, 0.9) 0%,
+    rgba(28, 20, 62, 0.86) 58%,
+    rgba(9, 14, 30, 0.93) 100%
+  );
+  backdrop-filter: blur(16px);
+  box-shadow:
+    0 20px 48px -16px rgba(22, 139, 255, 0.36),
+    0 0 34px -12px rgba(147, 51, 255, 0.3),
+    inset 0 1px 0 0 rgba(0, 217, 255, 0.25);
+  transition: border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.glass-panel-highlight:hover {
+  box-shadow:
+    0 22px 52px -16px rgba(22, 139, 255, 0.45),
+    0 0 38px -10px rgba(147, 51, 255, 0.38),
+    inset 0 1px 0 0 rgba(0, 217, 255, 0.36);
+}
+
+/* Gentle animated highlight moving along top edge of selected/featured cards */
+.card-edge-sweep {
+  position: relative;
+  overflow: hidden;
+}
+
+.card-edge-sweep::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -40%;
+  width: 40%;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent 0%, #168BFF 40%, #00D9FF 65%, #9333FF 90%, transparent 100%);
+  opacity: 0.75;
+  pointer-events: none;
+  animation: edge-sweep 6.5s ease-in-out infinite;
+}
+
+@keyframes edge-sweep {
+  0% {
+    left: -45%;
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.85;
+  }
+  100% {
+    left: 105%;
+    opacity: 0;
+  }
+}
+
+@keyframes radar-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes subtle-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes circuit-flow {
+  0% {
+    stroke-dashoffset: 380;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes circuit-flow-slow {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -480;
+  }
+}
+
+@keyframes card-trace-pulse {
+  0% {
+    stroke-dashoffset: 180;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes node-pulse {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.22);
+  }
+}
+
+@keyframes glow-breathe {
+  0%, 100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes timeline-pulse {
+  0% {
+    background-position: 0% 0%;
+  }
+  100% {
+    background-position: 0% 200%;
+  }
+}
+
+@keyframes particle-drift {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0px);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate3d(7px, -12px, 0px);
+    opacity: 0.85;
+  }
+}
+
+.animate-radar-spin {
+  animation: radar-spin 9s linear infinite;
+  transform-origin: center;
+}
+
+.animate-orbit-reverse {
+  animation: orbit-reverse 14s linear infinite;
+  transform-origin: center;
+}
+
+.animate-subtle-float {
+  animation: subtle-float 4.5s ease-in-out infinite;
+}
+
+.animate-circuit-flow {
+  stroke-dasharray: 52 328;
+  animation: circuit-flow 9s linear infinite;
+}
+
+.animate-circuit-flow-slow {
+  stroke-dasharray: 64 416;
+  animation: circuit-flow-slow 13.5s linear infinite;
+}
+
+.animate-card-trace {
+  stroke-dasharray: 28 152;
+  animation: card-trace-pulse 5.2s linear infinite;
+}
+
+.animate-node-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: node-pulse 3.2s ease-in-out infinite;
+}
+
+.animate-glow-breathe {
+  animation: glow-breathe 4s ease-in-out infinite;
+}
+
+.animate-timeline-flow {
+  background: linear-gradient(180deg, rgba(22, 139, 255, 0.25) 0%, #00D9FF 50%, rgba(147, 51, 255, 0.25) 100%);
+  background-size: 100% 200%;
+  animation: timeline-pulse 3.5s linear infinite;
+}
+
+.animate-particle-drift {
+  animation: particle-drift 8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-edge-sweep::after,
+  .animate-radar-spin,
+  .animate-orbit-reverse,
+  .animate-subtle-float,
+  .animate-circuit-flow,
+  .animate-circuit-flow-slow,
+  .animate-card-trace,
+  .animate-node-pulse,
+  .animate-glow-breathe,
+  .animate-timeline-flow,
+  .animate-particle-drift {
+    animation: none !important;
+  }
+}
+
+/* Subtle dark scrollbar for code blocks and tables */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050914;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1E293B;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
+
+@media print {
+  body {
+    background: #050914 !important;
+    color: #E2E8F0 !important;
+  }
+  aside, header, .no-print {
+    display: none !important;
+  }
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+}

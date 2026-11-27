@@ -1,0 +1,6 @@
+{
+  "name": "SecuLens AI",
+  "description": "AI-powered Application Security Auditor for static code analysis, CWE detection, and guided remediation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
